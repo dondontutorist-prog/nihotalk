@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d62828">
+    <meta name="description" content="Обсуждения для изучающих японский язык на сайте Нихонец.">
+    <title>Обсуждение — Нихонец</title>
+    <link rel="stylesheet" href="nihon.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="nihongo.html" aria-label="Нихонец — к словарю">
+            <span class="brand-mark" aria-hidden="true">日</span>
+            <span>нихонец</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="nihongo.html#categories">Категории</a>
+            <a href="nihongo.html#words">Слова</a>
+            <a href="games.html">Игры</a>
+            <a href="known.html">Корзина</a>
+            <a href="discussion.html" aria-current="page">Обсуждение</a>
+        </nav>
+        <a class="header-link" href="nihongo.html">К словарю <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <section class="words-hero discussion-hero" aria-labelledby="discussion-title">
+            <div class="words-hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> ОБЩЕНИЕ НА ЯПОНСКОМ И О РЯДОМ</p>
+                <h1 id="discussion-title">Место для<br><span>обсуждений</span></h1>
+                <p class="hero-description">Создай локальный профиль и поделись вопросом или заметкой. Сообщения сохраняются в этом браузере.</p>
+                <a class="button button-primary" href="https://t.me/+XLTSE3yU-OAzMDFi" target="_blank" rel="noopener noreferrer">Talking Club <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="words-hero-art discussion-hero-art" aria-hidden="true">
+                <span class="hero-kanji">話</span>
+                <span class="hero-kana">はなし</span>
+                <span class="hero-translation">РАЗГОВОР</span>
+                <span class="hero-spark">✳</span>
+            </div>
+        </section>
+
+        <section class="discussion-section" aria-label="Авторизация и обсуждение">
+            <aside class="auth-panel">
+                <div id="auth-form-wrap">
+                    <div class="auth-tabs" role="tablist" aria-label="Режим входа">
+                        <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" data-auth-mode="login">Войти</button>
+                        <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-auth-mode="register">Регистрация</button>
+                    </div>
+                    <form id="auth-form">
+                        <div class="auth-field">
+                            <label for="auth-login">Логин</label>
+                            <input id="auth-login" name="login" type="text" autocomplete="username" minlength="3" maxlength="24" required>
+                        </div>
+                        <div class="auth-field">
+                            <label for="auth-password">Пароль</label>
+                            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="64" required>
+                        </div>
+                        <button class="button button-primary auth-submit" id="auth-submit" type="submit">Войти</button>
+                        <p class="auth-message" id="auth-message" aria-live="polite"></p>
+                    </form>
+                </div>
+                <div class="logged-in" id="logged-in" hidden>
+                    <span class="logged-in-mark" aria-hidden="true">日</span>
+                    <h3 id="logged-in-name"></h3>
+                    <p>Ты вошёл в обсуждение</p>
+                    <button class="button button-secondary logout-button" id="logout-button" type="button">Выйти</button>
+                </div>
+            </aside>
+
+            <article class="discussion-panel">
+                <div class="discussion-heading">
+                    <div>
+                        <div class="section-label"><span>01</span> СООБЩЕНИЯ</div>
+                        <h2>Обсуждение слов</h2>
+                    </div>
+                    <p id="discussion-count">0 сообщений</p>
+                </div>
+                <form class="post-composer" id="post-form">
+                    <div class="post-field">
+                        <label for="post-text">Новое сообщение</label>
+                        <textarea id="post-text" maxlength="500" placeholder="Войдите, чтобы написать сообщение..." required></textarea>
+                    </div>
+                    <button class="post-submit" id="post-submit" type="submit" disabled>Опубликовать</button>
+                    <p class="post-message" id="post-message" aria-live="polite"></p>
+                </form>
+                <div class="post-list" id="post-list" aria-live="polite"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="nihongo.html"><span class="brand-mark" aria-hidden="true">日</span><span>нихонец</span></a>
+        <p>Учись и общайся шаг за шагом.</p>
+        <a class="footer-year" href="nihongo.html">К словарю ↗</a>
+    </footer>
+    <script src="discussion.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d62828">
+    <meta name="description" content="Изучай японские слова по категориям: глаголы, прилагательные, существительные и другие части речи.">
+    <title>Слова — Нихонец</title>
+    <link rel="stylesheet" href="nihon.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="nihongo.html" aria-label="Нихонец — на главную">
+            <span class="brand-mark" aria-hidden="true">日</span>
+            <span>нихонец</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="#categories">Категории</a>
+            <a href="#words">Слова</a>
+            <a href="games.html">Игры</a>
+            <a href="known.html">Корзина</a>
+            <a href="discussion.html">Обсуждение</a>
+        </nav>
+        <a class="header-link" href="games.html">Игры <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <section class="words-hero" aria-labelledby="hero-title">
+            <div class="words-hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> ТВОЙ ЯПОНСКИЙ СЛОВАРЬ</p>
+                <h1 id="hero-title">Слова — кирпичики<br>твоего <span>японского</span></h1>
+                <p class="hero-description">Выбирай категорию, знакомься с новыми словами и пополняй свой словарный запас шаг за шагом.</p>
+                <a class="button button-primary" href="#categories">Выбрать категорию <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="words-hero-art" aria-hidden="true">
+                <span class="hero-kanji">言</span>
+                <span class="hero-kana">ことば</span>
+                <span class="hero-translation">СЛОВА</span>
+                <span class="hero-spark">✳</span>
+            </div>
+        </section>
+
+        <section class="vocabulary-section" id="categories" aria-labelledby="categories-title">
+            <div class="start-heading">
+                <div>
+                    <div class="section-label"><span>01</span> КАТЕГОРИИ</div>
+                    <h2 id="categories-title">Какие слова учим?</h2>
+                </div>
+                <p>Выбери часть речи, чтобы посмотреть слова и их перевод.</p>
+            </div>
+            <div class="category-grid" role="group" aria-label="Выбор категории слов">
+                <button class="category-card category-red" type="button" data-category="verbs" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">動</span><span class="category-name">Глаголы</span><span class="category-hint">Действия и движения</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-yellow" type="button" data-category="adjectives" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">形</span><span class="category-name">Прилагательные</span><span class="category-hint">Описываем предметы</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-white" type="button" data-category="nouns" aria-pressed="true">
+                    <span class="category-symbol" aria-hidden="true">物</span><span class="category-name">Существительные</span><span class="category-hint">Люди, места и вещи</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-white" type="button" data-category="adverbs" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">早</span><span class="category-name">Наречия</span><span class="category-hint">Как и когда?</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-yellow" type="button" data-category="pronouns" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">私</span><span class="category-name">Местоимения</span><span class="category-hint">Я, ты, он и другие</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-red" type="button" data-category="particles" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">は</span><span class="category-name">Частицы</span><span class="category-hint">Связи внутри фразы</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-yellow" type="button" data-category="hiragana" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">あ</span><span class="category-name">Хирагана</span><span class="category-hint">Основная азбука японского языка</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-red" type="button" data-category="katakana" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">ア</span><span class="category-name">Катакана</span><span class="category-hint">Азбука для заимствований</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="category-card category-white" type="button" data-category="kanji-n5" aria-pressed="false">
+                    <span class="category-symbol" aria-hidden="true">漢</span><span class="category-name">Кандзи N5</span><span class="category-hint">Базовые иероглифы для начинающих</span><span class="category-arrow" aria-hidden="true">↗</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="word-list-section" id="words" aria-labelledby="word-list-title">
+            <div class="word-list-heading">
+                <div>
+                    <div class="section-label"><span>02</span> СЛОВАРЬ</div>
+                    <h2 id="word-list-title">Существительные</h2>
+                </div>
+                <p id="word-list-description" aria-live="polite">Люди, места и вещи</p>
+            </div>
+            <div class="noun-subcategories" id="noun-subcategories" role="group" aria-label="Подкатегории существительных" hidden>
+                <button class="noun-filter is-active" type="button" data-noun-topic="all" aria-pressed="true">Все слова</button>
+                <button class="noun-filter" type="button" data-noun-topic="food" aria-pressed="false">Еда и напитки</button>
+                <button class="noun-filter" type="button" data-noun-topic="transport" aria-pressed="false">Транспорт</button>
+                <button class="noun-filter" type="button" data-noun-topic="sports" aria-pressed="false">Спорт</button>
+                <button class="noun-filter" type="button" data-noun-topic="people" aria-pressed="false">Люди и семья</button>
+                <button class="noun-filter" type="button" data-noun-topic="animals" aria-pressed="false">Животные</button>
+                <button class="noun-filter" type="button" data-noun-topic="home" aria-pressed="false">Дом и вещи</button>
+                <button class="noun-filter" type="button" data-noun-topic="places" aria-pressed="false">Места, время и природа</button>
+                <button class="noun-filter" type="button" data-noun-topic="study" aria-pressed="false">Учёба и работа</button>
+            </div>
+            <div class="word-list" id="word-list" aria-live="polite"></div>
+            <p class="word-list-note">Читай слово вслух и попробуй вспомнить перевод, прежде чем посмотреть на него.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="nihongo.html"><span class="brand-mark" aria-hidden="true">日</span><span>нихонец</span></a>
+        <p>Пополняй словарь 一歩ずつ — шаг за шагом.</p>
+        <a class="footer-year" href="known.html">Корзина ↗</a>
+    </footer>
+    <script src="nihonjin.js"></script>
+</body>
+</html>

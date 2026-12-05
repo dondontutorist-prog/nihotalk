@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d62828">
+    <meta name="description" content="Закрепляй японские слова в викторине и карточках на сайте Нихонец.">
+    <title>Игры — Нихонец</title>
+    <link rel="stylesheet" href="nihon.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="nihongo.html" aria-label="Нихонец — к словарю">
+            <span class="brand-mark" aria-hidden="true">日</span>
+            <span>нихонец</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="nihongo.html#categories">Категории</a>
+            <a href="nihongo.html#words">Слова</a>
+            <a href="games.html" aria-current="page">Игры</a>
+            <a href="known.html">Корзина</a>
+            <a href="discussion.html">Обсуждение</a>
+        </nav>
+        <a class="header-link" href="#games">Выбрать игру <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+        <section class="words-hero games-hero" aria-labelledby="games-title">
+            <div class="words-hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> ПОВТОРЯЙ И ЗАПОМИНАЙ</p>
+                <h1 id="games-title">Учёба — это<br>тоже <span>игра</span></h1>
+                <p class="hero-description">Проверь себя в викторине или переворачивай карточки со словами. Все слова — из словаря Нихонца.</p>
+                <a class="button button-primary" href="#games">Выбрать игру <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="words-hero-art games-hero-art" aria-hidden="true">
+                <span class="hero-kanji">遊</span>
+                <span class="hero-kana">あそぼう</span>
+                <span class="hero-translation">ИГРАЕМ</span>
+                <span class="hero-spark">✳</span>
+            </div>
+        </section>
+
+        <section class="games-section" id="games" aria-label="Языковые игры">
+            <article class="game-panel quiz-panel">
+                <div class="game-panel-heading">
+                    <span class="game-icon" aria-hidden="true">?</span>
+                    <div>
+                        <div class="section-label"><span>01</span> ПРОВЕРЬ СЕБЯ</div>
+                        <h2>Викторина</h2>
+                    </div>
+                </div>
+                <p class="game-description">Выбери перевод японского слова и задай длину раунда.</p>
+
+                <div class="quiz-intro" id="quiz-intro">
+                    <label class="game-label" for="quiz-category">Категория слов</label>
+                    <select class="game-select" id="quiz-category">
+                        <option value="all">Все категории</option>
+                        <option value="verbs">Глаголы</option>
+                        <option value="adjectives">Прилагательные</option>
+                        <option value="nouns">Существительные</option>
+                        <option value="adverbs">Наречия</option>
+                        <option value="pronouns">Местоимения</option>
+                        <option value="particles">Частицы</option>
+                        <option value="hiragana">Хирагана</option>
+                        <option value="katakana">Катакана</option>
+                        <option value="kanji-n5">Кандзи N5</option>
+                    </select>
+                    <label class="game-label" for="quiz-question-count">Количество вопросов</label>
+                    <select class="game-select" id="quiz-question-count">
+                        <option value="10" selected>10 вопросов</option>
+                        <option value="20">20 вопросов</option>
+                        <option value="30">30 вопросов</option>
+                    </select>
+                    <p class="game-empty-message" id="quiz-empty" hidden>Все слова в этой категории уже знакомы. Выбери другую категорию.</p>
+                    <button class="button button-primary game-button" id="quiz-start" type="button">Начать викторину <span aria-hidden="true">→</span></button>
+                </div>
+
+                <div class="quiz-play" id="quiz-play" hidden>
+                    <div class="quiz-status">
+                        <span id="quiz-progress"></span>
+                        <span id="quiz-score"></span>
+                    </div>
+                    <div class="quiz-question-card">
+                        <span class="quiz-prompt">Выбери перевод</span>
+                        <strong class="quiz-word" id="quiz-word"></strong>
+                        <span class="quiz-reading" id="quiz-reading"></span>
+                    </div>
+                    <button class="button button-secondary quiz-know" id="quiz-know" type="button">Знаю ✓</button>
+                    <div class="quiz-options" id="quiz-options" role="group" aria-label="Варианты ответа"></div>
+                    <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+                    <button class="button button-primary game-button" id="quiz-next" type="button" hidden>Дальше <span aria-hidden="true">→</span></button>
+                </div>
+
+                <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>
+                    <span class="result-mark" aria-hidden="true">✦</span>
+                    <h3>Раунд завершён!</h3>
+                    <p id="quiz-result-score"></p>
+                    <button class="button button-primary game-button" id="quiz-restart" type="button">Сыграть ещё <span aria-hidden="true">↻</span></button>
+                </div>
+            </article>
+
+            <article class="game-panel flashcard-panel">
+                <div class="game-panel-heading">
+                    <span class="game-icon flashcard-icon" aria-hidden="true">言</span>
+                    <div>
+                        <div class="section-label"><span>02</span> ЗАПОМНИ СЛОВО</div>
+                        <h2>Карточки</h2>
+                    </div>
+                </div>
+                <p class="game-description">Вспомни значение слова, затем нажми на карточку, чтобы увидеть ответ.</p>
+
+                <label class="game-label" for="flashcard-category">Категория слов</label>
+                <select class="game-select" id="flashcard-category">
+                    <option value="all">Все категории</option>
+                    <option value="verbs">Глаголы</option>
+                    <option value="adjectives">Прилагательные</option>
+                    <option value="nouns">Существительные</option>
+                    <option value="adverbs">Наречия</option>
+                    <option value="pronouns">Местоимения</option>
+                    <option value="particles">Частицы</option>
+                    <option value="hiragana">Хирагана</option>
+                    <option value="katakana">Катакана</option>
+                    <option value="kanji-n5">Кандзи N5</option>
+                </select>
+                <div class="flashcard-progress" id="flashcard-progress" aria-live="polite"></div>
+                <p class="game-empty-message" id="flashcard-empty" hidden>Все слова в этой категории уже знакомы. Выбери другую категорию.</p>
+                <button class="flashcard" id="flashcard" type="button" aria-pressed="false" aria-label="Показать перевод">
+                    <span class="flashcard-side flashcard-front" id="flashcard-front">
+                        <span class="flashcard-kanji" id="flashcard-kanji"></span>
+                        <span class="flashcard-kana" id="flashcard-kana"></span>
+                    </span>
+                    <span class="flashcard-side flashcard-back" id="flashcard-back" hidden></span>
+                    <span class="flashcard-hint" id="flashcard-hint">Нажми, чтобы увидеть перевод</span>
+                </button>
+                <button class="button button-secondary flashcard-know" id="flashcard-know" type="button">Знаю ✓</button>
+                <div class="flashcard-controls" id="flashcard-controls">
+                    <button class="button button-secondary" id="flashcard-prev" type="button"><span aria-hidden="true">←</span> Назад</button>
+                    <button class="button button-primary" id="flashcard-next" type="button">Следующая <span aria-hidden="true">→</span></button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="nihongo.html"><span class="brand-mark" aria-hidden="true">日</span><span>нихонец</span></a>
+        <p>Учись играючи 一歩ずつ — шаг за шагом.</p>
+        <a class="footer-year" href="known.html">Корзина ↗</a>
+    </footer>
+    <script src="nihonjin.js"></script>
+    <script src="games.js"></script>
+</body>
+</html>

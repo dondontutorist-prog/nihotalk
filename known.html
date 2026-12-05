@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d62828">
+    <meta name="description" content="Список знакомых японских слов. Верни слово в игры, когда захочешь повторить его.">
+    <title>Корзина — Нихонец</title>
+    <link rel="stylesheet" href="nihon.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="nihongo.html" aria-label="Нихонец — к словарю">
+            <span class="brand-mark" aria-hidden="true">日</span>
+            <span>нихонец</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="nihongo.html#categories">Категории</a>
+            <a href="nihongo.html#words">Слова</a>
+            <a href="games.html">Игры</a>
+            <a href="known.html" aria-current="page">Корзина</a>
+            <a href="discussion.html">Обсуждение</a>
+        </nav>
+        <a class="header-link" href="games.html">Вернуться к играм <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <section class="words-hero known-hero" aria-labelledby="known-title">
+            <div class="words-hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> ТВОИ ЗНАКОМЫЕ СЛОВА</p>
+                <h1 id="known-title">Корзина<br><span>«Знаю»</span></h1>
+                <p class="hero-description">Здесь собраны слова, которые ты отметил знакомыми. Верни любое слово в обучение, чтобы оно снова появилось в карточках и викторине.</p>
+                <a class="button button-primary" href="games.html">К играм <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="words-hero-art known-hero-art" aria-hidden="true">
+                <span class="hero-kanji">知</span>
+                <span class="hero-kana">しっている</span>
+                <span class="hero-translation">ЗНАЮ</span>
+                <span class="hero-spark">✳</span>
+            </div>
+        </section>
+
+        <section class="known-list-section" aria-labelledby="known-list-title">
+            <div class="known-list-heading">
+                <div>
+                    <div class="section-label"><span>01</span> ТВОЙ СПИСОК</div>
+                    <h2 id="known-list-title">Слова «Знаю»</h2>
+                </div>
+                <p id="known-count" aria-live="polite"></p>
+            </div>
+            <div class="known-word-list" id="known-word-list" aria-live="polite"></div>
+            <div class="known-empty" id="known-empty" hidden>
+                <span class="known-empty-mark" aria-hidden="true">日</span>
+                <h3>Пока здесь пусто</h3>
+                <p>Отмечай слова кнопкой «Знаю» в карточках или викторине — они появятся здесь.</p>
+                <a class="button button-primary" href="games.html">Открыть игры <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="nihongo.html"><span class="brand-mark" aria-hidden="true">日</span><span>нихонец</span></a>
+        <p>Знакомые слова всегда можно повторить.</p>
+        <a class="footer-year" href="games.html">Вернуться к играм ↗</a>
+    </footer>
+    <script src="nihonjin.js"></script>
+    <script src="known.js"></script>
+</body>
+</html>
