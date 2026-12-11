@@ -29,7 +29,7 @@
             <div class="words-hero-copy">
                 <p class="eyebrow"><span class="eyebrow-dot"></span> ОБЩЕНИЕ НА ЯПОНСКОМ И О РЯДОМ</p>
                 <h1 id="discussion-title">Место для<br><span>обсуждений</span></h1>
-                <p class="hero-description">Создай профиль и поделись вопросом или заметкой. Аккаунты и сообщения сохраняются в общей базе данных сервера.</p>
+                <p class="hero-description">Создай профиль и поделись вопросом или заметкой. Аккаунты и сообщения сохраняются в Supabase.</p>
                 <a class="button button-primary" href="https://t.me/+XLTSE3yU-OAzMDFi" target="_blank" rel="noopener noreferrer">Talking Club <span aria-hidden="true">↗</span></a>
             </div>
             <div class="words-hero-art discussion-hero-art" aria-hidden="true">
@@ -48,9 +48,13 @@
                         <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-auth-mode="register">Регистрация</button>
                     </div>
                     <form id="auth-form">
+                        <div class="auth-field" id="auth-display-name-field" hidden>
+                            <label for="auth-display-name">Имя в обсуждении</label>
+                            <input id="auth-display-name" name="display-name" type="text" autocomplete="nickname" minlength="3" maxlength="24">
+                        </div>
                         <div class="auth-field">
-                            <label for="auth-login">Логин</label>
-                            <input id="auth-login" name="login" type="text" autocomplete="username" minlength="3" maxlength="24" required>
+                            <label for="auth-email">Email</label>
+                            <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required>
                         </div>
                         <div class="auth-field">
                             <label for="auth-password">Пароль</label>
@@ -94,6 +98,8 @@
         <p>Учись и общайся шаг за шагом.</p>
         <a class="footer-year" href="nihongo.html">К словарю ↗</a>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <script src="supabase-config.js"></script>
     <script src="discussion.js"></script>
 </body>
 </html>

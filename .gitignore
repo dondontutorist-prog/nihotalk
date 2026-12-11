@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+discussion.sqlite
+discussion.sqlite-shm
+discussion.sqlite-wal
