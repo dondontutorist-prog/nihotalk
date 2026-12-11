@@ -48,12 +48,16 @@
                 </div>
                 <p id="known-count" aria-live="polite"></p>
             </div>
+            <div class="known-search">
+                <label for="known-search-input">Поиск слов</label>
+                <input id="known-search-input" type="search" placeholder="Иероглиф, чтение, ромадзи или перевод" autocomplete="off">
+            </div>
             <div class="known-word-list" id="known-word-list" aria-live="polite"></div>
             <div class="known-empty" id="known-empty" hidden>
                 <span class="known-empty-mark" aria-hidden="true">日</span>
-                <h3>Пока здесь пусто</h3>
-                <p>Отмечай слова кнопкой «Знаю» в карточках или викторине — они появятся здесь.</p>
-                <a class="button button-primary" href="games.html">Открыть игры <span aria-hidden="true">→</span></a>
+                <h3 id="known-empty-title">Пока здесь пусто</h3>
+                <p id="known-empty-description">Отмечай слова кнопкой «Знаю» в карточках или викторине — они появятся здесь.</p>
+                <a class="button button-primary" id="known-empty-action" href="games.html">Открыть игры <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>

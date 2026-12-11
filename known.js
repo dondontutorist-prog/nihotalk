@@ -26,6 +26,10 @@ const knownPageCategories = {
 const knownWordList = document.querySelector("#known-word-list");
 const knownCount = document.querySelector("#known-count");
 const knownEmpty = document.querySelector("#known-empty");
+const knownEmptyTitle = document.querySelector("#known-empty-title");
+const knownEmptyDescription = document.querySelector("#known-empty-description");
+const knownEmptyAction = document.querySelector("#known-empty-action");
+const knownSearchInput = document.querySelector("#known-search-input");
 
 function getKnownWordKey(word) {
     return `${word.kanji}|${word.kana}`;
@@ -60,11 +64,44 @@ function getKnownWords() {
 }
 
 function renderKnownWords() {
-    const words = getKnownWords();
+    const allWords = getKnownWords();
+    const query = knownSearchInput.value.trim().toLocaleLowerCase("ru");
+    const words = query
+        ? allWords.filter((word) => {
+            const searchableText = [
+                word.kanji,
+                word.kana,
+                word.romaji,
+                word.translation,
+                [...word.categories].join(" ")
+            ].join(" ").toLocaleLowerCase("ru");
+
+            return searchableText.includes(query);
+        })
+        : allWords;
+
     knownWordList.replaceChildren();
-    knownCount.textContent = `Всего отмечено: ${words.length}`;
-    knownEmpty.hidden = words.length > 0;
-    knownWordList.hidden = words.length === 0;
+    knownCount.textContent = query
+        ? `Найдено: ${words.length} из ${allWords.length}`
+        : `Всего отмечено: ${allWords.length}`;
+
+    const isEmpty = words.length === 0;
+    knownEmpty.hidden = !isEmpty;
+    knownWordList.hidden = isEmpty;
+
+    if (isEmpty) {
+        if (allWords.length === 0) {
+            knownEmptyTitle.textContent = "Пока здесь пусто";
+            knownEmptyDescription.textContent = "Отмечай слова кнопкой «Знаю» в карточках или викторине — они появятся здесь.";
+            knownEmptyAction.hidden = false;
+            knownEmptyAction.innerHTML = 'Открыть игры <span aria-hidden="true">→</span>';
+            knownEmptyAction.setAttribute("href", "games.html");
+        } else {
+            knownEmptyTitle.textContent = "Ничего не найдено";
+            knownEmptyDescription.textContent = "Попробуй изменить запрос или очистить поиск.";
+            knownEmptyAction.hidden = true;
+        }
+    }
 
     words.forEach((word) => {
         const card = document.createElement("article");
@@ -116,4 +153,5 @@ function renderKnownWords() {
     });
 }
 
+knownSearchInput.addEventListener("input", renderKnownWords);
 renderKnownWords();

@@ -855,6 +855,38 @@ h1 span {
     line-height: 1.6;
 }
 
+.word-search {
+    margin-bottom: 16px;
+}
+
+.word-search label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.word-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.word-search input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.09);
+}
+
 .noun-subcategories {
     margin: -4px 0 24px;
     display: flex;
@@ -1452,6 +1484,38 @@ h1 span {
     margin: 0 0 4px;
     color: var(--muted);
     font-size: 12px;
+}
+
+.known-search {
+    margin-bottom: 14px;
+}
+
+.known-search label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.known-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fffdf8;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.known-search input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.09);
 }
 
 .known-word-list {

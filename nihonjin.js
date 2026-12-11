@@ -738,6 +738,7 @@ const nounSubcategoryButtons = document.querySelectorAll(".noun-filter");
 const wordList = document.querySelector("#word-list");
 const title = document.querySelector("#word-list-title");
 const description = document.querySelector("#word-list-description");
+const wordSearchInput = document.querySelector("#word-search-input");
 const nounTopicWords = {
     food: ["水", "食べ物", "飲み物", "ご飯", "お茶", "コーヒー", "りんご", "卵", "肉", "魚", "野菜", "果物", "牛乳", "パン", "塩", "砂糖", "朝ご飯", "昼ご飯", "晩ご飯", "ケーキ", "お菓子", "味噌汁", "牛肉", "豚肉", "鶏肉", "米", "紅茶", "ジュース", "お酒", "醤油", "味噌", "ラーメン", "うどん", "そば", "カレー", "サラダ", "スープ", "料理", "朝食", "昼食", "夕食"],
     transport: ["車", "電車", "自転車", "飛行機", "バス", "タクシー", "船", "駅", "切符", "地下鉄", "新幹線", "空港", "道路", "交通", "駐車場", "バイク", "港", "運転手", "橋", "信号", "交差点", "バス停", "自動車"],
@@ -756,6 +757,78 @@ const nounTopicLabels = new Map(
 );
 let activeCategoryKey = null;
 let activeNounTopic = "all";
+
+function renderSearchResults(query) {
+    const normalizedQuery = query.trim().toLocaleLowerCase("ru");
+    title.textContent = "Результаты поиска";
+
+    if (nounSubcategoryContainer) {
+        nounSubcategoryContainer.hidden = true;
+    }
+
+    const matches = [];
+    Object.entries(vocabulary).forEach(([categoryKey, category]) => {
+        category.words.forEach((word) => {
+            const searchableText = [...word, category.title, category.description]
+                .join(" ")
+                .toLocaleLowerCase("ru");
+
+            if (searchableText.includes(normalizedQuery)) {
+                matches.push({ categoryKey, categoryTitle: category.title, word });
+            }
+        });
+    });
+
+    description.textContent = `Найдено слов: ${matches.length}`;
+    wordList.replaceChildren();
+
+    matches.forEach(({ categoryKey, categoryTitle, word }, index) => {
+        const [kanji, kana, romaji, translation] = word;
+        const card = document.createElement("article");
+        card.className = "word-card";
+
+        const number = document.createElement("span");
+        number.className = "word-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const japanese = document.createElement("div");
+        japanese.className = "word-japanese";
+
+        const mainForm = document.createElement("span");
+        mainForm.className = "word-main-form";
+        mainForm.textContent = kanji;
+
+        const reading = document.createElement("span");
+        reading.className = "word-reading";
+        reading.textContent = kana;
+        japanese.append(mainForm);
+        if (kana !== kanji) {
+            japanese.append(reading);
+        }
+
+        const details = document.createElement("div");
+        details.className = "word-details";
+
+        const pronunciation = document.createElement("span");
+        pronunciation.className = "word-romaji";
+        pronunciation.textContent = romaji;
+
+        const meaning = document.createElement("span");
+        meaning.className = "word-translation";
+        meaning.textContent = translation;
+
+        const category = document.createElement("span");
+        category.className = "word-reading";
+        category.textContent = categoryTitle;
+        details.append(pronunciation, meaning, category);
+        card.append(number, japanese, details);
+        wordList.append(card);
+    });
+
+    categoryButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+    });
+}
 
 function renderWords(categoryKey, category, words) {
     title.textContent = category.title;
@@ -837,15 +910,33 @@ function showCategory(categoryKey) {
 }
 
 categoryButtons.forEach((button) => {
-    button.addEventListener("click", () => showCategory(button.dataset.category));
+    button.addEventListener("click", () => {
+        if (wordSearchInput) {
+            wordSearchInput.value = "";
+        }
+        showCategory(button.dataset.category);
+    });
 });
 
 nounSubcategoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (wordSearchInput) {
+            wordSearchInput.value = "";
+        }
         activeNounTopic = button.dataset.nounTopic;
         showCategory("nouns");
     });
 });
+
+if (wordSearchInput) {
+    wordSearchInput.addEventListener("input", () => {
+        if (wordSearchInput.value.trim()) {
+            renderSearchResults(wordSearchInput.value);
+        } else {
+            showCategory(activeCategoryKey || "nouns");
+        }
+    });
+}
 
 if (wordList && title && description) {
     showCategory("nouns");
